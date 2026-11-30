@@ -22,7 +22,6 @@ public class ReadUsersTestsPositive {
     })
     void getUserPositive(int userId) {
         Response response = new ReusableMethods().fetchUserResponse(userId);
-        System.out.println(response.getBody().asPrettyString());
 
         assertTrue(response.statusCode() == 200);
         assertNotNull(response);

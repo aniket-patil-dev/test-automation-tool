@@ -6,18 +6,18 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
 import reusables.ReusableMethods;
-import utils.Utils;
+import utils.DataUtil;
+import utils.FormatterUtil;
 
 public class CreateUserTestsPositive {
     private static final String FILE_PATH = "/home/infi/IdeaProjects/AutomationFramework/src/test/java/data/";
 
     @Test
     public void createIndividualUserPositive() {
-        String body = new Utils().createUserIndividualPositive();
+        String body = new DataUtil().createUserIndividualPositive();
         Response response = new ReusableMethods().newUserResponse(body);
-        System.out.println(response.getBody().asPrettyString());
 
-//        Assertions.assertEquals(response.getStatusCode(), 200);
+        Assertions.assertEquals(response.getStatusCode(), 200);
         new ReusableMethods().checkAssertsNested(response);
 
     }
@@ -25,14 +25,7 @@ public class CreateUserTestsPositive {
     @ParameterizedTest
     @CsvFileSource(files = FILE_PATH + "CreateUserPositive.csv")
     public void createMultipleUserPositive(String name, String email, int age) {
-        String body = """
-                {
-                    "name": "%s",
-                    "email": "%s",
-                    "age": %d
-                }
-                """.formatted(name, email, age);
-
+        String body = new FormatterUtil(name, email, age).getFormattedJsonString();
         Response response = new ReusableMethods().newUserResponse(body);
 
         Assertions.assertEquals(response.getStatusCode(), 200);

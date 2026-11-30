@@ -1,6 +1,6 @@
 package utils;
 
-public class Utils {
+public class DataUtil {
     public String createUserIndividualPositive() {
         return """
         {
